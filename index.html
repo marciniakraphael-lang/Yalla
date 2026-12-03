@@ -373,6 +373,13 @@ q=q.concat(sh(ch.map(it=>it.a.includes(" ")?mk(it,4):mk(it,Math.random()<.5?3:5)
 R={id:k<P-1?id+"#"+k:id,lid:id,part:k,parts:P,q,i:0,err:0,f:0,dn:0,tot:q.filter(x=>x.ty!=6).length,lock:0};ask()}
 const _g2=go;go=function(id){return /^a\d\d$/.test(id)?_g2(id):goW(id)};
 const _f3=fin;fin=function(){const r=R;_f3();if(r&&r.lid&&r.parts>1){const mid=r.part<r.parts-1;S.pp[r.lid]=mid?r.part+1:0;save();const e=document.querySelector(".res h2");if(e&&mid)e.textContent="Partie "+(r.part+1)+" sur "+r.parts+" termin\u00e9e !"}};
+
+const enc=()=>btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+function sv(){const d=document.createElement("div");d.className="pp";const ta="width:100%;height:84px;background:var(--bg);color:var(--tx);border:2px solid var(--ln);border-radius:12px;padding:8px;font-size:12px;margin:6px 0";
+d.innerHTML=`<div class="cd" style="text-align:left"><h2>Sauvegarde</h2><p class="mu">Appuie sur Copier, puis colle le code dans tes Notes. Pour restaurer, colle-le dans la deuxi\u00e8me case.</p><textarea id="sc" readonly style="${ta}">${enc()}</textarea><button class="go" onclick="cp()">Copier mon code</button><textarea id="rc" placeholder="Colle ici ton code pour restaurer" style="${ta}"></textarea><button class="go" onclick="rs()">Restaurer ma progression</button><button class="x" style="width:100%;margin-top:8px;font-size:16px" onclick="this.closest('.pp').remove()">Fermer</button></div>`;document.body.appendChild(d)}
+function cp(){const t=document.getElementById("sc");t.focus();t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}}
+function rs(){try{const v=document.getElementById("rc").value.trim(),x=JSON.parse(decodeURIComponent(escape(atob(v))));if(!x||typeof x.xp!="number")throw 0;localStorage.setItem("yalla1",JSON.stringify(x));location.reload()}catch(e){alert("Code invalide. Copie-le en entier, sans rien ajouter.")}}
+const _h4=home;home=function(){_h4();const p=document.querySelector("#app .path");if(p)p.insertAdjacentHTML("afterend",`<button class="wd" onclick="sv()"><span class="wl">${svg("tag",34)}<b>Sauvegarder / restaurer ma progression</b></span></button>`)};
 function conf(){for(let i=0;i<26;i++){const s=document.createElement("span");s.className="cf";s.textContent=["🎉","⭐","✨","🌙","💙"][i%5];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3500)}}
 home();
 </script>
